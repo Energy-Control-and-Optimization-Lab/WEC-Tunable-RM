@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite the associated paper."
+title: "BE-WEC: Modular Design and Construction of a Laboratory-Scale Two-Body Point Absorber"
+type: dataset
+authors:
+  - family-names: Hartline
+    given-names: Landon S.
+  - family-names: Matamala-Carvajal
+    given-names: Pablo A.
+  - family-names: Wosnik
+    given-names: Martin
+  - family-names: Fredriksson
+    given-names: David
+  - family-names: Hasankhani
+    given-names: Arezoo
+license: [MIT, CC-BY-4.0]
+preferred-citation:
+  type: article
+  title: "Design, Construction, and Experimental Characterization of a Modular Laboratory-Scale Two-Body Point Absorber Wave Energy Converter"
+  authors:
+    - family-names: Hartline
+      given-names: Landon S.
+    - family-names: Matamala-Carvajal
+      given-names: Pablo A.
+    - family-names: Wosnik
+      given-names: Martin
+    - family-names: Fredriksson
+      given-names: David
+    - family-names: Hasankhani
+      given-names: Arezoo
+  journal: "Ocean Engineering"
+  year: 2026
+  status: submitted

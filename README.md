@@ -1,131 +1,134 @@
-# Wave Energy Converter – Research Repository
+# BE-WEC: Modular Design and Construction of a Laboratory-Scale Two-Body Point Absorber
 
-**Energy Control and Optimization Lab · University of New Hampshire**
+Data, code, and 3D CAD models of the **Blue Economy Wave Energy Converter (BE-WEC)**, a modular laboratory-scale two-body point absorber (PA) designed, built, and tested at the University of New Hampshire (UNH).
 
-[![Python](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
-[![MATLAB](https://img.shields.io/badge/MATLAB-R2021b+-orange.svg)](https://www.mathworks.com/)
-[![WEC-Sim](https://img.shields.io/badge/WEC--Sim-v6.0-green.svg)](https://wec-sim.github.io/WEC-Sim/)
-[![Capytaine](https://img.shields.io/badge/Capytaine-2.0+-blue.svg)](https://capytaine.github.io/)
+This repository accompanies the paper:
 
----
+> L. S. Hartline, P. A. Matamala-Carvajal, M. Wosnik, D. Fredriksson, A. Hasankhani. *Design, Construction, and Experimental Characterization of a Modular Laboratory-Scale Two-Body Point Absorber Wave Energy Converter*. Submitted to *Ocean Engineering*.
 
-## Overview
-
-This repository contains the full research pipeline for the **hydrodynamic analysis, design optimization, and power take-off (PTO) modelling** of a two-body point-absorber Wave Energy Converter (WEC). The work spans three main development branches, each corresponding to a distinct research stage and publication.
+The BE-WEC is composed of three independently replaceable subsystems: the buoy, the spar-plate, and the power take-off (PTO). The first-iteration PTO is a permanent magnet linear generator (PMLG), characterized on a dedicated bench and then integrated into the device for wave tank testing.
 
 ---
 
-## Repository Branches
+## Repository structure
 
-### Numerical Model Reference Model 3 (RM3)
-
-> 📄 *Full paper: `IDETC_2026_Tunable_RM_Pablo.pdf`*
-
-The `main` branch implements a **parametric hydrodynamic analysis** of the Reference Model 3 (RM3) two-body WEC using the `EcoFunctions` Python library. It automates geometry generation and Boundary Element Method (BEM) analysis via Capytaine across a systematic sweep of geometric configurations (8 outer radii × 3 interior depth offsets = **24 configurations**).
-
-**Key capabilities:**
-- Parametric STL geometry generation from 2D revolution profiles
-- Single- and two-body hydrodynamic analysis (added mass, radiation damping, excitation forces)
-- Response Amplitude Operator (RAO) computation across 500 frequency points (0.2–1.8 rad/s)
-- Multi-format export: `.npz`, `.pkl`, `.mat`, and `.nc` (NetCDF)
-- Automated visualization of RAO, hydrodynamic coefficients, and geometry
-
-**Stack:** Python 3.8+, Capytaine ≥ 2.0, NumPy, SciPy, Matplotlib, xarray
-
----
-
-### `DOE` — Design Optimization Pipeline
-
-> 📄 *Paper submitted to **Renewable Energy** — currently under review.*
-
-The `DOE` branch implements a **full multi-objective design optimization** workflow for the two-body WEC, covering the complete pipeline from hydrodynamic simulation to Pareto-optimal design selection.
-
-The workflow is organized into sequential stages:
-
-| Stage | Description |
-|-------|-------------|
-| **St0** | Mesh convergence studies and PTO damping range estimation |
-| **St1** | Design of Experiments (DOE) matrix generation |
-| **St2** | Batch hydrodynamic analysis for each DOE experiment |
-| **St3** | Heave RAO and captured power computation |
-| **St4** | Response vector assembly and quadratic RSM metamodel training |
-| **St5** | Differential Evolution optimization, Pareto analysis, ANOVA, and post-processing |
-
-**Key capabilities:**
-- Box-Behnken and full factorial design matrices via `Eco_DOE`
-- Quadratic Response Surface Metamodel (RSM) via `scikit-learn`
-- Differential Evolution optimization with Pareto front extraction
-- ANOVA sensitivity analysis for design variable ranking
-
-**Stack:** Python 3.8+, Capytaine, NumPy, SciPy, scikit-learn, Matplotlib
-
----
-
-### `PTO-Modelling` — Power Take-Off Configurations
-
-> 📄 *Conference paper: `MECC2026_Tunable_WEC_PTO.pdf` (MECC 2026)*
-
-The `PTO-Modelling` branch implements and compares **three PTO configurations** for the two-body WEC in time-domain simulation using WEC-Sim v6.0. All configurations are tuned to an equivalent PTO damping of **540 N·s/m** for fair comparison.
-
-| Model | Type | Description |
-|-------|------|-------------|
-| **SD** | Spring-Damper | Passive linear baseline; no electrical subsystem |
-| **DDLG** | Direct-Drive Linear Generator | Tubular PM generator (K&J Magnetics N52 magnet + Arbor Scientific coil); no gearbox |
-| **EGEC** | Electric Generator Equivalent Circuit | Rotary PM generator (Akribis ADR175-B143) coupled via rack-and-pinion (r = 43 mm) |
-
-Wave conditions used for all models: T = 1.57 s, H = 0.32 m (regular waves, 120 s simulation).
-
-**Stack:** MATLAB R2021b+, Simulink, Simscape Multibody, WEC-Sim v6.0, Capytaine (BEM data generation)
-
----
-
-## Release History
-
-| Release | Branch | Description | Publication |
-|---------|--------|-------------|-------------|
-| `v1.0` | `RM3` | RM3 parametric hydrodynamic sweep (24 configurations) | IDETC 2026 |
-| `v2.0` | `DOE` | Multi-objective design optimization pipeline | *Renewable Energy* (under review) |
-| `v3.0` | `PTO-Modelling` | Time-domain PTO comparison (SD, DDLG, EGEC) | MECC 2026 |
-
----
-
-## Getting Started
-
-Each branch contains its own `README.md` with detailed installation instructions, usage examples, and configuration guidelines. Clone the desired branch directly:
-
-```bash
-# RM3 parametric analysis (main)
-git clone https://github.com/Energy-Control-and-Optimization-Lab/Parametrization-Design.git
-
-# Design optimization pipeline
-git clone -b DOE https://github.com/Energy-Control-and-Optimization-Lab/Parametrization-Design.git
-
-# PTO modelling
-git clone -b PTO-Modelling https://github.com/Energy-Control-and-Optimization-Lab/WEC-Tunable-RM.git
 ```
-
-### Common Requirements
-
-```bash
-# Python dependencies (main and DOE branches)
-pip install numpy matplotlib scipy capytaine xarray netCDF4 h5netcdf scikit-learn
-
-# MATLAB dependencies (PTO-Modelling branch)
-# Install WEC-Sim v6.0: https://wec-sim.github.io/WEC-Sim/main/user/installation.html
+BE-WEC-modular-design-construction/
+├── cad/solidworks/          3D CAD model of the BE-WEC (SolidWorks parts and assemblies)
+├── numerical/
+│   ├── bem_capytaine/       Frequency-domain model (Capytaine BEM) and its results
+│   └── wecsim/              Time-domain model (WEC-Sim) and its results
+├── experimental/
+│   ├── bench/               Raw bench-test records of the PMLG and processed results
+│   └── tank/                Wave tank results (mean and standard deviation)
+├── analysis/
+│   ├── bench/               Power balance of the bench tests and Figs. 5–6
+│   └── tank/                Comparison with the numerical models and Figs. 7–8
+├── figures/                 Figures of the paper (PDF)
+├── requirements.txt
+├── CITATION.cff
+├── LICENSE                  MIT (code)
+└── LICENSE-DATA             CC BY 4.0 (data, CAD models, and figures)
 ```
 
 ---
 
-## Author & Contact
+## Requirements
 
-**Pablo Antonio Matamala Carvajal**  
-Energy Control and Optimization Lab  
-University of New Hampshire  
-📧 Pablo.MatamalaCarvajal@unh.edu  
-🔗 [github.com/Energy-Control-and-Optimization-Lab](https://github.com/Energy-Control-and-Optimization-Lab)
+- Python 3.9 or later
+- Packages listed in `requirements.txt`:
+
+```bash
+pip install -r requirements.txt
+```
+
+The numerical models additionally require [Capytaine](https://github.com/capytaine/capytaine) (frequency-domain BEM) and MATLAB with [WEC-Sim](https://github.com/WEC-Sim/WEC-Sim) (time-domain). These are only needed to regenerate the numerical results; the processed results are already included.
 
 ---
+
+## Reproducing the figures
+
+All commands are run from the repository root. Generated figures are saved in `figures/generated/`.
+
+### Bench tests (Figs. 5 and 6)
+
+```bash
+# 1. Power balance of each repetition: raw .mat records -> results_pto_reps.csv
+python analysis/bench/pto_power_analysis.py experimental/bench experimental/bench
+
+# 2. Fig. 5: open-circuit losses and the corresponding damping
+python analysis/bench/fig_bench_losses.py experimental/bench/results_pto_reps.csv figures/generated/fig_bench_losses
+
+# 3. Fig. 6: P_load, P_coil, P_mech, V_rms, eta_PTO, and B_PTO^mech
+python analysis/bench/fig_bench_results.py experimental/bench/results_pto_reps.csv figures/generated/fig_bench_results
+```
+
+Step 1 is optional: `results_pto_reps.csv` is already included and is reproduced exactly by the script.
+
+### Wave tank tests (Figs. 7 and 8)
+
+Figs. 7 and 8 compare the tank results with the outputs of the numerical models, which are generated by the user:
+
+1. Frequency-domain model: run `St1_Values.py`, `St2_Hydro.py`, and `St3_RAO_Power_Bench.py` in `numerical/bem_capytaine/` (see its README).
+2. Time-domain model: run the ten WEC-Sim cases and then `Import_OC.m` and `Import_R1.m` in `numerical/wecsim/` (see its README).
+3. Generate the figures:
+
+```bash
+python analysis/tank/fig_tank.py
+```
+
+This script reads `numerical/bem_capytaine/EcoData/St3_RAO_Power_Bench/Exp_001/Exp_001_RAO_Power_Bench_summary.mat`, `numerical/wecsim/WECSim_OC/WECSIM_values_OC.mat`, `numerical/wecsim/WECSim_R1/WECSIM_values_R1.mat`, and the tank results in `experimental/tank/`, and produces `fig_tank_open_circuit` (Fig. 7) and `fig_tank_load` (Fig. 8).
+
+---
+
+## Data description
+
+### Bench tests — `experimental/bench/`
+
+The PMLG was driven by a reciprocating linear actuator with a stroke amplitude of 7.5 cm at five frequencies (ω = 2.4, 2.8, 3.2, 3.6, and 4.0 rad/s), with three repetitions per condition.
+
+| File | Condition |
+|---|---|
+| `Rotor.mat` | Rig running without the PTO (reference power, P_ref) |
+| `Coil.mat` | Open circuit (open-circuit losses, P_loss^oc) |
+| `R0010.mat` … `R4700.mat` | Load resistance R, with the file name equal to 10·R (e.g., `R0010` = 1.0 Ω, `R4700` = 470 Ω) |
+| `results_pto_reps.csv` | Results per repetition (output of `pto_power_analysis.py`) |
+
+Each `.mat` file contains a struct `S` with one field per frequency (`W24` = 2.4 rad/s, …, `W40` = 4.0 rad/s) and one record per repetition, with the time (`t_s`), the actuator voltage (`Vm_V`) and current (`Im_A`), and the load voltage (`V_V`). The analysis uses the first 35 s of each record.
+
+Main parameters used in the analysis: actuator winding resistance R_a = 3.3 Ω, coil resistance R_c = 1.1 Ω, stroke amplitude ξ_BT = 0.075 m, and gain of the load-voltage conditioning circuit G = 0.8.
+
+### Wave tank tests — `experimental/tank/`
+
+Regular waves at five frequencies (ω = 2.4–4.0 rad/s), in open circuit (`tank_results_OC.csv`) and with a load resistance of 1 Ω (`tank_results_R1.csv`). Each row gives the mean and standard deviation of three repetitions of 30 s:
+
+| Column | Description |
+|---|---|
+| `omega_rad_s` | Wave frequency [rad/s] |
+| `H_mean_cm`, `H_std_cm` | Wave height, H = 2ζ [cm] |
+| `RAO_rel_mean_m_m`, `RAO_rel_std_m_m` | Relative motion RAO, \|ξ_rel\|/ζ [m/m] |
+| `P_load_mean_W`, `P_load_std_W` | Electrical power delivered to the load [W] |
+
+### Numerical models — `numerical/`
+
+- `bem_capytaine/`: scripts `St1`–`St3` and the `EcoFunctions` library used to generate the geometry, compute the hydrodynamic coefficients with Capytaine, and obtain the frequency-domain RAO and power with the PTO damping and efficiency identified in the bench tests. See `numerical/bem_capytaine/README.md`.
+- `wecsim/`: WEC-Sim input files, Simulink model, and hydrodynamic database of the ten runs (five frequencies, open circuit and R = 1 Ω), with the post-processing scripts `Import_OC.m` and `Import_R1.m`. See `numerical/wecsim/README.md`.
+
+---
+
+## Citation
+
+If you use this repository, please cite the paper above. Citation metadata is provided in `CITATION.cff`.
 
 ## License
 
-See individual branch `LICENSE` files for terms.
+- Code: [MIT License](LICENSE)
+- Data, CAD models, and figures: [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE-DATA)
+
+## Acknowledgements
+
+This work was supported by the U.S. Department of Energy under award DE-EE-0011379 and by the University of New Hampshire. The work was conducted by the Atlantic Marine Energy Center (AMEC), in partnership with the ECO Lab research group at UNH.
+
+## Contact
+
+Corresponding author: Arezoo Hasankhani — Arezoo.Hasankhani@unh.edu
