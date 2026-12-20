@@ -1,0 +1,18 @@
+# Simulink / MATLAB generated files
+slprj/
+**/slprj/
+*.slxc
+*.asv
+*.autosave
+*.m~
+*.slx.r*
+*.bak
+*.mex*
+*.mlock
+# Local large generated outputs (curated results/ are intentionally tracked)
+output_data/
+*.log
+# OS artifacts
+.DS_Store
+Thumbs.db
+Desktop.ini
